@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  frontend:
+    build: ./client
+    container_name: issue-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./server
+    container_name: issue-backend
+    restart: always
+    env_file:
+      - ./server/.env
+    ports:
+      - "5000:5000" # ✅ FIXED
+    environment:
+      - PORT=5000
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6
+    container_name: issue-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

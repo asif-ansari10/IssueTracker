@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  @apply font-sans bg-background text-gray-800;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+
+  /* Dark background */
+.dark {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 24 39 / var(--tw-bg-opacity)); /* gray-900 */
+  color: white;
+}
+
+.dark body {
+  @apply bg-gray-900 text-gray-200;
+}
+
+.dark .bg-gradient {
+  background: linear-gradient(to bottom right, #111827, #1f2937); /* gray-900 → gray-800 */
+}
+
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-blue { @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition; }
+.btn-red { @apply px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition; }
+.btn-green { @apply px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition; }
+.btn-yellow { @apply px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition; }
+.btn-gray { @apply px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition; }
+
+
